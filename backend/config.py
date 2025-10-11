@@ -88,8 +88,6 @@ def check_polkadot_health():
     except Exception as e:
         logger.error(f"Polkadot health check failed: {e}")
         return f"unhealthy: {str(e)}"
-
-# System-wide configuration validation
 def validate_config():
     """Validate all configuration settings on startup."""
     config_issues = []
