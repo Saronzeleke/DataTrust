@@ -1,4 +1,3 @@
-# init_db.py
 from sqlalchemy.ext.asyncio import create_async_engine
 from backend.models import Base
 import asyncio
