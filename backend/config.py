@@ -28,8 +28,6 @@ REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
 REDIS_DB = int(os.getenv("REDIS_DB", 0))
-
-# Initialize Redis client with proper error handling
 REDIS_CLIENT = None
 try:
     REDIS_CLIENT = redis.Redis(
