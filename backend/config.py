@@ -44,10 +44,8 @@ try:
 except Exception as e:
     logger.error(f"❌ Redis connection failed: {e}")
     REDIS_CLIENT = None
-
-# Polkadot configuration
 POLKADOT_NODE_URL = os.getenv("SUBSTRATE_RPC_URL", "wss://westend-rpc.polkadot.io")
-SUBSTRATE_SEED = os.getenv("SUBSTRATE_SEED", "//Alice")  # Fallback for development
+SUBSTRATE_SEED = os.getenv("SUBSTRATE_SEED", "//Alice") 
 
 # Application settings
 APP_NAME = os.getenv("APP_NAME", "DataTrust")
