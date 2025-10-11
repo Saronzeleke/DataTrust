@@ -38,9 +38,7 @@ try:
         socket_connect_timeout=5,
         socket_timeout=5,
         retry_on_timeout=True,
-        health_check_interval=30
-    )
-    # Test the connection
+        health_check_interval=30)
     REDIS_CLIENT.ping()
     logger.info(f"✅ Redis connection established to {REDIS_HOST}:{REDIS_PORT}")
 except Exception as e:
