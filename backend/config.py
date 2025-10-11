@@ -1,4 +1,3 @@
-# backend/config.py
 import os
 import redis
 import logging
