@@ -5,13 +5,13 @@ import time
 import threading
 from backend.database import engine, Base
 from backend import models
-import redis
+import test_redis
 import os
 def start_redis():
     """Check if Redis is running"""
     try:
         
-        r = redis.Redis(host='localhost', port=6379, db=0)
+        r = test_redis.Redis(host='localhost', port=6379, db=0)
         r.ping()
         print("✅ Redis is running")
         return True

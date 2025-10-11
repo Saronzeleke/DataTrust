@@ -7,20 +7,49 @@
 #     filename = Column(String)
 #     file_hash = Column(String, unique=True)
 #     created_at = Column(DateTime)
-from sqlalchemy import Column, String, Float, DateTime, Integer
-from backend.database import Base
-import datetime
+from sqlalchemy import Column, String, Float, create_engine
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker
+import os
+from dotenv import load_dotenv
+import logging
+
+logger = logging.getLogger("datatrust.models")
+
+load_dotenv()
+
+Base = declarative_base()
 
 class FileHash(Base):
-    __tablename__ = "file_hashes"
+    __tablename__ = 'file_hashes'
     file_hash = Column(String, primary_key=True)
-    metadata_hash = Column(String, nullable=True)
-    filename = Column(String, nullable=False)
-    trust_score = Column(Float, nullable=False)
-    quality_grade = Column(String, nullable=False)
-    data_category = Column(String, nullable=False)
-    created_at = Column(DateTime, default=datetime.datetime.utcnow)
-    onchain_tx = Column(String, nullable=True)
-    retry_state = Column(String, nullable=True)
-    analysis_summary = Column(String, nullable=True)
-    file_size_kb = Column(Integer, nullable=True)
+    analysis_summary = Column(String)
+    trust_score = Column(Float)
+
+def create_engine_with_retry(url, max_retries=3, delay=2):
+    from sqlalchemy.exc import OperationalError
+    import time
+    for attempt in range(max_retries):
+        try:
+            engine = create_engine(url)
+            Base.metadata.create_all(engine)
+            logger.info("Database engine created successfully")
+            return engine
+        except OperationalError as e:
+            logger.warning(f"Database connection attempt {attempt + 1} failed: {e}")
+            if attempt == max_retries - 1:
+                logger.error("Max retries reached for database connection")
+                raise
+            time.sleep(delay ** attempt)
+    return None
+
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///datatrust.db")
+engine = create_engine_with_retry(DATABASE_URL)
+SessionLocal = sessionmaker(bind=engine)
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
