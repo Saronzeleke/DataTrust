@@ -5,8 +5,6 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
-
-# ✅ Initialize logger FIRST - this was the main issue!
 logger = logging.getLogger("datatrust.config")
 
 # Load environment variables
