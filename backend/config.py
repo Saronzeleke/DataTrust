@@ -46,8 +46,6 @@ except Exception as e:
     REDIS_CLIENT = None
 POLKADOT_NODE_URL = os.getenv("SUBSTRATE_RPC_URL", "wss://westend-rpc.polkadot.io")
 SUBSTRATE_SEED = os.getenv("SUBSTRATE_SEED", "//kuku") 
-
-# Application settings
 APP_NAME = os.getenv("APP_NAME", "DataTrust")
 APP_VERSION = os.getenv("APP_VERSION", "2.3.0")
 DEBUG_MODE = os.getenv("DEBUG_MODE", "True").lower() in ["true", "1", "yes"]
