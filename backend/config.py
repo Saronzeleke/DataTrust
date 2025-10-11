@@ -113,11 +113,7 @@ def validate_config():
     
     logger.info("✅ All configuration settings validated successfully")
     return True
-
-# Validate configuration on import
 validate_config()
-
-# Export commonly used constants
 __all__ = [
     'DATABASE_URL',
     'REDIS_URL', 
