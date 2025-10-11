@@ -6,8 +6,6 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
 logger = logging.getLogger("datatrust.config")
-
-# Load environment variables
 load_dotenv()
 
 # Database configuration
