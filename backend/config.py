@@ -50,7 +50,7 @@ APP_NAME = os.getenv("APP_NAME", "DataTrust")
 APP_VERSION = os.getenv("APP_VERSION", "2.3.0")
 DEBUG_MODE = os.getenv("DEBUG_MODE", "True").lower() in ["true", "1", "yes"]
 MAX_FILE_SIZE_MB = int(os.getenv("MAX_FILE_SIZE_MB", 1024))
-MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 * 1024  # Convert to bytes
+MAX_FILE_SIZE = MAX_FILE_SIZE_MB * 1024 * 1024 
 RETRY_MAX_ATTEMPTS = int(os.getenv("RETRY_MAX_ATTEMPTS", 5))
 RETRY_BASE_DELAY_SECONDS = int(os.getenv("RETRY_BASE_DELAY_SECONDS", 60))
 
