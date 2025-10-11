@@ -7,8 +7,6 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.ext.declarative import declarative_base
 logger = logging.getLogger("datatrust.config")
 load_dotenv()
-
-# Database configuration
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://datatrust_app:012345678@localhost:5432/datatrust")
 
 try:
