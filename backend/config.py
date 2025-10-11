@@ -24,8 +24,6 @@ def get_db():
         yield db
     finally:
         db.close()
-
-# Redis configuration - using your .env variables
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
